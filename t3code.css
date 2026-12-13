@@ -14,7 +14,6 @@ html, body { font-family: var(--font-sans) !important; }
     --glass-saturation: 1 !important;
   }
 
-  [data-user-message-bubble],
   [data-thread-details-card],
   .chat-markdown-codeblock {
     border: 1px solid var(--border);
@@ -56,9 +55,18 @@ html, body { font-family: var(--font-sans) !important; }
     color: #ffdd80 !important;
     --control-icon-color: currentColor;
   }
+
+  /* Keep the message padding and alignment. The native launcher also uses
+     --message-surface for its tint, so clear it only on sent messages. */
   [data-user-message-bubble] {
-    background-image: linear-gradient(rgb(0 0 0 / 46%), rgb(0 0 0 / 46%));
-    border-color: rgb(255 204 102 / 56%);
+    --message-surface: transparent;
+    background: transparent !important;
+    border: 1px solid transparent;
+    box-shadow: none;
+    color: var(--app-theme-message-foreground, #ffe6a3) !important;
+  }
+  [data-message-role="assistant"] .chat-markdown {
+    color: var(--app-theme-text, #fff) !important;
   }
 
   ::selection { background: #514326; color: #fff; }
