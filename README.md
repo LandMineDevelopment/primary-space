@@ -33,6 +33,30 @@ readability. Desktop transparency also needs a transparent native
 window and the T3-specific Hyprland rule in `omarchy_configs`. The palette
 works with the stock opaque window too.
 
+## Brave
+
+The optional H6 theme in `brave/` uses Brave’s native theme format. Enable
+Ultra dark in Appearance, then copy the files outside this checkout so the
+browser can write its theme cache without changing the reviewed theme.
+
+```bash
+cd ~/.local/share/themes/primary-space
+install -d ~/.local/share/brave-primary-space
+install -m 644 brave/{manifest.json,toolbar.png,toolbar@2x.png} ~/.local/share/brave-primary-space/
+```
+
+In `brave://extensions`, enable Developer mode and use **Load unpacked** on
+`~/.local/share/brave-primary-space`. Repeat after copying a new version.
+Brave must be free to choose the theme color. A managed `BrowserThemeColor`
+overrides custom themes. Reset the theme in Appearance to remove H6.
+
+Brave tiles the toolbar image across the window and clips it to the selected
+tab. Each row of both PNGs must be uniform across its width. The gold line
+is centered at 50.5 logical pixels with 55% coverage over #060606. The tab’s
+own edge softens the tips. A horizontal fade in the image repeats inside
+resized tabs. Check both scales and several tab widths after changing it.
+Night Sky handles the optional field outlines on web pages separately.
+
 ## Palette
 
 - Background: `#262626`
