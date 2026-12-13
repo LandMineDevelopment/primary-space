@@ -54,6 +54,22 @@ readability. Desktop transparency also needs a transparent native
 window and the shared Hyprland rule in `omarchy_configs`. The palette
 works with the stock opaque window too.
 
+## Floating messages in Codex Desktop, Grok Bot and Discord
+
+[`chat.css`](chat.css) carries T3's pale gold sent text and white replies
+to the other three apps. Only conversation text loses its bubble. The
+composer, code, attachments, menus and navigation keep their own surfaces.
+The wallpaper and its 45% tint stay unchanged.
+
+Omarchy stages this stylesheet with the theme. The companion
+[Omarchy configuration](https://github.com/LandMineDevelopment/omarchy_configs)
+supplies the Codex Desktop and Grok Bot launchers and the Night Sky extension
+for Discord in Brave. The launchers read the active Primary Space stylesheet
+on launch. Night Sky needs its own bundled copy of both `chat.css` and
+`backdrop.css`. The configuration checks both against its pinned revision.
+On updates, quit and reopen the desktop apps, reload Night Sky and refresh
+Discord. Installing the theme alone does not modify any application.
+
 ## Brave
 
 The optional H6 theme in `brave/` uses Brave’s native theme format. Enable
