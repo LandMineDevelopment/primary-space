@@ -20,6 +20,18 @@ readable over busy backgrounds. Other surfaces retain the charcoal palette.
 Omarchy regenerates executable theme formats from `colors.toml` when installing
 a cloned theme; personal behavior belongs in the config repository, not here.
 
+## T3 Code Nightly
+
+Choose **Omarchy** in T3 Code. Omarchy publishes `t3code.json` and
+`t3code.css` together on each theme switch. To refresh just T3 after editing
+the active theme, run `omarchy theme set t3code`.
+
+White text and gold controls stay solid. The selected chat has a narrow gold
+edge over a 22% black fill. The composer and message bubbles have darker
+backings for readability. Desktop transparency also needs a transparent native
+window and the T3-specific Hyprland rule in `omarchy_configs`. The palette
+works with the stock opaque window too.
+
 ## Palette
 
 - Background: `#262626`

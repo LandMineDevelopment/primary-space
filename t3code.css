@@ -1,0 +1,65 @@
+/* Omarchy supplies the window radius and the system monospace alias. */
+:root, .dark {
+  --font-sans: monospace, monospace;
+  --font-mono: monospace, monospace;
+  --default-font-family: var(--font-sans);
+  --radius: var(--omarchy-radius, 10px);
+}
+html, body { font-family: var(--font-sans) !important; }
+
+@media screen and (forced-colors: none) {
+  /* Only surfaces carry alpha. Keep the wallpaper sharp behind the chat. */
+  :root {
+    --glass-blur: 0px !important;
+    --glass-saturation: 1 !important;
+  }
+
+  [data-user-message-bubble],
+  [data-thread-details-card],
+  .chat-markdown-codeblock {
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    box-shadow: none;
+  }
+
+  [data-slot="composer-host"] {
+    background-color: rgb(0 0 0 / 78%);
+    border: 1px solid var(--input);
+    border-radius: var(--radius);
+    box-shadow: none;
+  }
+  [data-slot="composer-host"]:focus-within,
+  [data-slot="input"]:focus-within,
+  [data-slot="select-trigger"]:focus-visible {
+    border-color: var(--ring);
+  }
+  .composer-tiptap .is-editor-empty::before,
+  :is(input, textarea)::placeholder {
+    color: var(--placeholder);
+    opacity: 1;
+  }
+
+  /* Overlapping text needs a substantially darker backing than the canvas. */
+  :is([data-slot="menu-popup"], [data-slot="popover-popup"],
+      [data-slot="dialog-popup"], [data-slot="tooltip-popup"]) {
+    background: rgb(9 9 10 / 97%) !important;
+    border: 1px solid var(--input);
+    border-radius: var(--radius);
+  }
+
+  [data-thread-item] :is(.bg-sidebar-row-active, [aria-current="page"], [aria-current="true"]) {
+    background-color: rgb(0 0 0 / 22%) !important;
+    box-shadow: inset 3px 0 #ffcc66, inset 0 0 0 1px rgb(255 204 102 / 22%);
+  }
+  [data-thread-item] :is(.text-sky-600, .text-info-foreground, .text-blue-500),
+  [data-chat-header] :is([aria-pressed="true"], [data-active="true"], .bg-accent, .bg-sidebar-row-active) {
+    color: #ffdd80 !important;
+    --control-icon-color: currentColor;
+  }
+  [data-user-message-bubble] {
+    background-image: linear-gradient(rgb(0 0 0 / 46%), rgb(0 0 0 / 46%));
+    border-color: rgb(255 204 102 / 56%);
+  }
+
+  ::selection { background: #514326; color: #fff; }
+}
