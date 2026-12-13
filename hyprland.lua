@@ -3,6 +3,24 @@ local active_border_color = "#ffcc66"
 local inactive_border_color = "#404040"
 local shadow_color = "rgba(00000066)"
 
+-- Omarchy's glassy dock and bar load after the theme and also set blur.
+-- Reapply just the wallpaper treatment after toggles, leaving their enabled
+-- state alone (e.g. when software rendering or reduced motion turns it off).
+local backdrop = {
+  size = 3,
+  passes = 2,
+  contrast = 1.0,
+  brightness = 0.60,
+  vibrancy = 0.35,
+  vibrancy_darkness = 0.35,
+  noise = 0,
+  ignore_opacity = true,
+}
+
+hl.on("config.reloaded", function()
+  hl.config({ decoration = { blur = backdrop } })
+end)
+
 hl.config({
   general = {
     gaps_in = 3,
@@ -30,17 +48,7 @@ hl.config({
       color_inactive = shadow_color,
     },
 
-    blur = {
-      enabled = true,
-      size = 2,
-      passes = 3,
-      contrast = 1.8,
-      brightness = 0.6,
-      vibrancy = 0.2,
-      vibrancy_darkness = 0.2,
-      noise = 0.0,
-      ignore_opacity = true,
-    },
+    blur = { enabled = true },
   },
 
   group = {

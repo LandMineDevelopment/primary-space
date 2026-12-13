@@ -20,6 +20,23 @@ readable over busy backgrounds. Other surfaces retain the charcoal palette.
 Omarchy regenerates executable theme formats from `colors.toml` when installing
 a cloned theme; personal behavior belongs in the config repository, not here.
 
+## Wallpaper and tint
+
+For the personal desktop, use the reviewed theme pin in `omarchy_configs`
+and its `./configctl theme --apply` command. The personal theme link keeps
+the Lua settings intact. Hyprland applies two blur passes at size 3 and 60%
+brightness after the shell overlays load. Ghostty requests blur itself,
+including in ordinary new windows. Its black canvas is 57.5% opaque.
+T3 starts at 50% and adds 15% black behind its content for the same result.
+Grok Bot uses that canvas opacity in its launcher stylesheet.
+
+`backdrop.css` supplies the equivalent filter for fixed wallpaper surfaces.
+Codex Desktop reads it at launch. Night Sky packages a copy for Brave and
+Discord. Update the copy and the theme pin together. The filter follows
+browser zoom and stays constant as windows are tiled. A fixed wallpaper
+can have a different crop when Wayland hides the window position.
+Keep window opacity at 100% so the foreground stays sharp in every pane.
+
 ## T3 Code Nightly
 
 Choose **Omarchy** in T3 Code. Omarchy publishes `t3code.json` and
@@ -30,7 +47,7 @@ Messages sit directly on the canvas. Sent text is pale gold (`#ffe6a3`)
 and replies are white. Both stay fully opaque. The selected chat has a narrow
 gold edge over a 22% black fill. The composer keeps its dark backing for
 readability. Desktop transparency also needs a transparent native
-window and the T3-specific Hyprland rule in `omarchy_configs`. The palette
+window and the shared Hyprland rule in `omarchy_configs`. The palette
 works with the stock opaque window too.
 
 ## Brave

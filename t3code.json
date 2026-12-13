@@ -1,7 +1,7 @@
 {
   "name": "Omarchy",
   "appearance": "dark",
-  "canvas": "#02040a",
+  "canvas": "#000000",
   "accent": "#ffdd80",
   "colors": {
     "chrome": "#08080a",

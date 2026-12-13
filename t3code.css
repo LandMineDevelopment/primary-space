@@ -8,10 +8,19 @@
 html, body { font-family: var(--font-sans) !important; }
 
 @media screen and (forced-colors: none) {
-  /* Only surfaces carry alpha. Keep the wallpaper sharp behind the chat. */
+  /* Hyprland blurs the wallpaper once. The launcher sets a 50% root tint
+     with user priority. Cover 15% of the remaining light for 57.5% black. */
   :root {
     --glass-blur: 0px !important;
     --glass-saturation: 1 !important;
+  }
+  :root::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background: rgb(0 0 0 / 15%);
   }
 
   [data-thread-details-card],
