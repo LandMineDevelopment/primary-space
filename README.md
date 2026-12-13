@@ -26,15 +26,19 @@ For the personal desktop, use the reviewed theme pin in `omarchy_configs`
 and its `./configctl theme --apply` command. The personal theme link keeps
 the Lua settings intact. Hyprland applies two blur passes at size 3 and 60%
 brightness after the shell overlays load. Ghostty requests blur itself,
-including in ordinary new windows. Its black canvas is 57.5% opaque.
-T3 starts at 50% and adds 15% black behind its content for the same result.
-Grok Bot uses that canvas opacity in its launcher stylesheet.
+including in ordinary new windows. Ghostty, Grok Bot and Codex Desktop use
+a 45% black background. T3's launcher mixes its root color with 50% clear.
+The theme gives that root a 90% black source to produce the same 45% tint.
 
-`backdrop.css` supplies the equivalent filter for fixed wallpaper surfaces.
-Codex Desktop reads it at launch. Night Sky packages a copy for Brave and
-Discord. Update the copy and the theme pin together. The filter follows
-browser zoom and stays constant as windows are tiled. A fixed wallpaper
-can have a different crop when Wayland hides the window position.
+Night Sky uses `backdrop.css` to match the native blur in Brave and Discord.
+Bundle the same stylesheet with the extension when updating the theme pin.
+With the extension installed, the personal theme publishes visible Brave
+and Discord rectangles in its local `tiles.json` so both panes show the same
+part of the planet as the desktop. This generated file contains only geometry
+and window type and focus flags. Keep it out of Git. Without the geometry,
+the extension centers its wallpaper in each pane. Use the first wallpaper
+and default dimming to match the desktop.
+
 Keep window opacity at 100% so the foreground stays sharp in every pane.
 
 ## T3 Code Nightly
