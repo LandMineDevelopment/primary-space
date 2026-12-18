@@ -97,6 +97,11 @@ Night Sky handles controls inside web pages. Buttons, topic chips, menu
 labels and avatars keep the site's own edges. Tab to a button to see its
 gold focus ring. The ring follows the site's corner radius and defaults to
 8px on an unstyled button. Text fields keep their thin gold outline.
+
+On Monkeytype the words float over the wallpaper. Untyped letters use a
+lighter gray with a subtle shadow, while the site controls the caret and
+correct and incorrect letter colors.
+
 After updating the [Night Sky extension](https://github.com/LandMineDevelopment/omarchy_configs),
 reload it in `brave://extensions` and refresh open pages.
 
