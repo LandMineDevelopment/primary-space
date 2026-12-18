@@ -1,0 +1,29 @@
+{
+  "manifest_version": 3,
+  "name": "Primary Space · H6",
+  "version": "1.0.1",
+  "theme": {
+    "colors": {
+      "frame": [0, 0, 0],
+      "frame_inactive": [0, 0, 0],
+      "toolbar": [0, 0, 0],
+      "tab_text": [255, 255, 255],
+      "tab_background_text": [195, 195, 195],
+      "tab_background_text_inactive": [182, 182, 182],
+      "toolbar_button_icon": [28, 28, 28],
+      "bookmark_text": [240, 240, 240],
+      "omnibox_background": [0, 0, 0],
+      "omnibox_text": [249, 249, 249],
+      "background_tab": [0, 0, 0],
+      "background_tab_inactive": [0, 0, 0],
+      "ntp_background": [0, 0, 0],
+      "ntp_text": [255, 255, 255]
+    },
+    "images": {
+      "theme_toolbar": {
+        "100": "toolbar.png",
+        "200": "toolbar@2x.png"
+      }
+    }
+  }
+}
