@@ -92,7 +92,13 @@ tab. Each row of both PNGs must be uniform across its width. The gold line
 is centered at 50.5 logical pixels with 55% coverage over #060606. The tab’s
 own edge softens the tips. A horizontal fade in the image repeats inside
 resized tabs. Check both scales and several tab widths after changing it.
-Night Sky handles the optional field outlines on web pages separately.
+
+Night Sky handles controls inside web pages. Buttons, topic chips, menu
+labels and avatars keep the site's own edges. Tab to a button to see its
+gold focus ring. The ring follows the site's corner radius and defaults to
+8px on an unstyled button. Text fields keep their thin gold outline.
+After updating the [Night Sky extension](https://github.com/LandMineDevelopment/omarchy_configs),
+reload it in `brave://extensions` and refresh open pages.
 
 ## Palette
 
